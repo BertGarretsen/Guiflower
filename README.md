@@ -16,7 +16,14 @@ A GUI application for decompiling and exploring Java JAR files.
 ## Building & Running
 
 ```bash
+Run project:
 ./gradlew run
+
+Build Jar:
+./gradlew build
+
+Build App-Image:
+./gradlew jpackage
 ```
 
 ## Usage
