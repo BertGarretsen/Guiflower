@@ -1,0 +1,9 @@
+[versions]
+rsyntax = "3.5.1"
+flatlaf = "3.7.1"
+fernflower = "1.2.1.16"
+
+[libraries]
+rsyntax = { module = "com.fifesoft:rsyntaxtextarea", version.ref = "rsyntax" }
+flatlaf = { module = "com.formdev:flatlaf", version.ref = "flatlaf" }
+fernflower = { module = "org.jetbrains:intellij-fernflower", version.ref = "fernflower" }
