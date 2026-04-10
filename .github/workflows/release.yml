@@ -38,7 +38,14 @@ jobs:
       - name: Build app-image
         run: ./gradlew jpackage --no-daemon
 
-      - name: Zip app-image
+      - name: Zip app-image (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "build/jpackage/${{ matrix.app-image }}" -DestinationPath "guiflower-${{ github.ref_name }}-${{ matrix.label }}.zip"
+
+      - name: Zip app-image (Linux/macOS)
+        if: runner.os != 'Windows'
         shell: bash
         run: |
           cd build/jpackage
