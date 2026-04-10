@@ -12,10 +12,13 @@ jobs:
         include:
           - os: windows-latest
             label: windows
+            app-image: guiflower
           - os: ubuntu-latest
             label: linux
+            app-image: guiflower
           - os: macos-latest
             label: macos
+            app-image: guiflower.app
 
     runs-on: ${{ matrix.os }}
     permissions:
@@ -33,13 +36,13 @@ jobs:
           cache: 'gradle'
 
       - name: Build app-image
-        run: ./gradlew jpackage
+        run: ./gradlew jpackage --no-daemon
 
       - name: Zip app-image
         shell: bash
         run: |
-          cd build/jpackage/guiflower
-          zip -r "../../../guiflower-${{ github.ref_name }}-${{ matrix.label }}.zip" .
+          cd build/jpackage
+          zip -r "../../guiflower-${{ github.ref_name }}-${{ matrix.label }}.zip" "${{ matrix.app-image }}"
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
